@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lakshmipriya Narayan — Data Analytics & AI/ML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0A0F1E;
+    --bg2:       #0F1628;
+    --bg3:       #141C35;
+    --teal:      #00D4FF;
+    --teal-dim:  #00D4FF33;
+    --teal-mid:  #00D4FF88;
+    --white:     #F0F4FF;
+    --muted:     #7A8AAD;
+    --border:    #1E2A45;
+    --green:     #00FFB2;
+    --purple:    #8B5CF6;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1rem; font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--teal);
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem; font-weight: 400;
+    color: var(--teal); letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    opacity: 0; animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+  .hero-eyebrow::before { content: '// '; opacity: 0.5; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: fadeUp 0.6s 0.35s ease forwards;
+  }
+  .hero h1 .accent { color: var(--teal); }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted);
+    max-width: 560px; margin-top: 1.2rem;
+    opacity: 0; animation: fadeUp 0.6s 0.5s ease forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s 0.65s ease forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--font-display); font-size: 0.9rem; font-weight: 500;
+    border-radius: 4px; text-decoration: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--teal); color: var(--bg);
+    border: none;
+  }
+  .btn-primary:hover { background: #33dcff; transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--teal-mid); color: var(--teal); transform: translateY(-2px); }
+
+  /* ── STAT COUNTERS ── */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 5rem;
+    border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden;
+    opacity: 0; animation: fadeUp 0.6s 0.8s ease forwards;
+  }
+  .stat-item {
+    padding: 1.8rem 2rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--teal); line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 0.75rem; color: var(--muted);
+    margin-top: 0.4rem; letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 3rem; }
+  .section-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem; color: var(--teal);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-eyebrow::before { content: '// '; opacity: 0.5; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+  }
+  .section-desc { color: var(--muted); max-width: 540px; margin-bottom: 3rem; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+    cursor: default;
+  }
+  .project-card:hover {
+    border-color: var(--teal-mid);
+    transform: translateY(-4px);
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  .card-year {
+    font-family: var(--font-mono); font-size: 0.72rem;
+    color: var(--muted); letter-spacing: 0.06em;
+    margin-bottom: 0.6rem;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem; font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .card-subtitle {
+    font-size: 0.8rem; color: var(--teal);
+    font-weight: 500; letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+  .card-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  .card-highlights {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem;
+  }
+  .highlight-chip {
+    font-family: var(--font-mono); font-size: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 100px;
+    background: var(--teal-dim);
+    color: var(--teal);
+    border: 1px solid var(--teal-dim);
+  }
+  .highlight-chip.green {
+    background: rgba(0,255,178,0.08);
+    color: var(--green);
+    border-color: rgba(0,255,178,0.2);
+  }
+  .highlight-chip.purple {
+    background: rgba(139,92,246,0.1);
+    color: #b08eff;
+    border-color: rgba(139,92,246,0.25);
+  }
+
+  .card-metric {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-top: 1.4rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .metric-val {
+    font-family: var(--font-display); font-size: 1.4rem;
+    font-weight: 700; color: var(--teal);
+  }
+  .metric-desc { font-size: 0.78rem; color: var(--muted); }
+
+  /* Featured card */
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    align-items: start;
+  }
+  .featured-left {}
+  .featured-right {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .featured-stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.4rem;
+  }
+  .featured-stat-val {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 700; color: var(--teal);
+  }
+  .featured-stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .skill-group {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-group:hover { border-color: var(--teal-mid); }
+  .skill-group-title {
+    font-family: var(--font-mono); font-size: 0.72rem;
+    color: var(--teal); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    font-size: 0.78rem; color: var(--white);
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 0.25rem 0.6rem; border-radius: 4px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-text h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; margin-bottom: 1.2rem; }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+  .about-links { display: flex; flex-direction: column; gap: 1rem; }
+  .about-link-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--white);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .about-link-card:hover { border-color: var(--teal-mid); transform: translateX(4px); }
+  .link-icon { font-size: 1.4rem; }
+  .link-label { font-size: 0.8rem; color: var(--muted); }
+  .link-val { font-family: var(--font-display); font-size: 0.95rem; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 3rem; text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    section { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LN.portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="https://github.com/lakshmipriyanarayan" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Data Analytics &amp; AI/ML Engineer</p>
+  <h1>Lakshmipriya<br><span class="accent">Narayan.</span></h1>
+  <p class="hero-sub">
+    I build end-to-end data solutions — from relational databases and ML pipelines
+    to interactive dashboards — that turn raw data into decisions.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="https://github.com/lakshmipriyanarayan" class="btn btn-ghost" target="_blank">GitHub Profile ↗</a>
+  </div>
+
+  <!-- ANIMATED STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" data-target="97.79" data-suffix="%" data-decimals="2">0%</div>
+      <div class="stat-label">ML Model Accuracy</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="80000" data-suffix="+" data-decimals="0">0</div>
+      <div class="stat-label">Records Processed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="200" data-suffix="+" data-decimals="0">0</div>
+      <div class="stat-label">Analyses / Minute (AWS)</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="60" data-suffix="%" data-decimals="0">0</div>
+      <div class="stat-label">Query Performance Gain</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow reveal">Selected Work</p>
+  <h2 class="section-title reveal">Projects</h2>
+  <p class="section-desc reveal">Four end-to-end builds across ML, analytics engineering, and business intelligence.</p>
+
+  <div class="projects-grid">
+
+    <!-- FEATURED: Skin Lesion -->
+    <div class="project-card featured reveal">
+      <div class="featured-left">
+        <div class="card-year">2025 · Featured Project</div>
+        <div class="card-title">Skin Lesion Diagnosis</div>
+        <div class="card-subtitle">Predictive ML Model — Classification, EDA, Evaluation &amp; Deployment</div>
+        <p class="card-desc">
+          A medical-grade image classification model built with PyTorch EfficientNetB0.
+          Developed a full preprocessing pipeline covering augmentation, normalisation, and class balancing.
+          Rigorously evaluated across precision, recall, F1, and AUC. Iteratively improved through failure analysis —
+          achieving top 4% of 700+ submissions and shortlisted for conference publication.
+        </p>
+        <div class="card-highlights">
+          <span class="highlight-chip">PyTorch</span>
+          <span class="highlight-chip">EfficientNetB0</span>
+          <span class="highlight-chip">scikit-learn</span>
+          <span class="highlight-chip">EDA</span>
+          <span class="highlight-chip">Data Augmentation</span>
+          <span class="highlight-chip green">Top 4% — 700+ submissions</span>
+          <span class="highlight-chip purple">Conference Shortlist</span>
+        </div>
+      </div>
+      <div class="featured-right">
+        <div class="featured-stat">
+          <div class="featured-stat-val">97.79%</div>
+          <div class="featured-stat-label">Classification Accuracy</div>
+        </div>
+        <div class="featured-stat">
+          <div class="featured-stat-val">Top 4%</div>
+          <div class="featured-stat-label">Out of 700+ Submissions</div>
+        </div>
+        <div class="featured-stat">
+          <div class="featured-stat-val">Multi-class</div>
+          <div class="featured-stat-label">Precision / Recall / F1 / AUC Evaluated</div>
+        </div>
+        <div class="featured-stat">
+          <div class="featured-stat-val">📄</div>
+          <div class="featured-stat-label">Shortlisted — Conference Publication</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SentimentScope -->
+    <div class="project-card reveal">
+      <div class="card-year">2024</div>
+      <div class="card-title">SentimentScope</div>
+      <div class="card-subtitle">End-to-End Data Analytics Pipeline — SQL · Python EDA · ML · Reporting</div>
+      <p class="card-desc">
+        Complete analytics solution processing 80,000+ records. MySQL for data storage and extraction,
+        Python ETL (Pandas, NumPy) for transformation and validation, scikit-learn ML classifier,
+        Matplotlib/Seaborn for EDA visualisations, and an automated reporting layer delivering insight
+        summaries to business stakeholders on AWS. Included full EDA — distribution analysis, correlation
+        heatmaps, outlier detection, and feature importance — which directly shaped the ML model design.
+      </p>
+      <div class="card-highlights">
+        <span class="highlight-chip">MySQL</span>
+        <span class="highlight-chip">Python</span>
+        <span class="highlight-chip">Pandas · NumPy</span>
+        <span class="highlight-chip">scikit-learn</span>
+        <span class="highlight-chip">Matplotlib · Seaborn</span>
+        <span class="highlight-chip green">AWS</span>
+      </div>
+      <div class="card-metric">
+        <div>
+          <div class="metric-val">200+</div>
+          <div class="metric-desc">analyses/minute on AWS</div>
+        </div>
+        <div style="margin-left:2rem">
+          <div class="metric-val">80K+</div>
+          <div class="metric-desc">records processed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MediQueue -->
+    <div class="project-card reveal">
+      <div class="card-year">2024</div>
+      <div class="card-title">MediQueue</div>
+      <div class="card-subtitle">SQL-Backed Analytics Application — Data Modelling &amp; Automated Reporting</div>
+      <p class="card-desc">
+        Relational database schema design and full SQL analytics layer for healthcare operations.
+        Complex queries for operational KPI reporting, scheduling conflict detection, and demand trend analysis.
+        60% query performance improvement through strategic indexing. Python automated reporting pipeline
+        generating daily operational summaries with Excel-compatible exports for non-technical stakeholders.
+      </p>
+      <div class="card-highlights">
+        <span class="highlight-chip">SQL</span>
+        <span class="highlight-chip">Database Design</span>
+        <span class="highlight-chip">Python</span>
+        <span class="highlight-chip">KPI Reporting</span>
+        <span class="highlight-chip green">Indexing Optimisation</span>
+        <span class="highlight-chip">Excel Export</span>
+      </div>
+      <div class="card-metric">
+        <div class="metric-val">60%</div>
+        <div class="metric-desc">query performance improvement via indexing</div>
+      </div>
+    </div>
+
+    <!-- Power BI -->
+    <div class="project-card reveal">
+      <div class="card-year">2024</div>
+      <div class="card-title">Power BI Sales Analytics Dashboard</div>
+      <div class="card-subtitle">Data Visualisation — Power BI · DAX · Excel Data Modelling</div>
+      <p class="card-desc">
+        Interactive Power BI dashboard built from an Excel dataset — connected data source,
+        created a data model with relationships, wrote DAX measures for KPIs (total sales, growth rate,
+        category breakdown, trend analysis). Designed with slicers, drill-through navigation, and
+        conditional formatting — translating raw tabular data into actionable business intelligence.
+      </p>
+      <div class="card-highlights">
+        <span class="highlight-chip">Power BI</span>
+        <span class="highlight-chip">DAX</span>
+        <span class="highlight-chip">Excel</span>
+        <span class="highlight-chip">Data Modelling</span>
+        <span class="highlight-chip purple">Business Intelligence</span>
+        <span class="highlight-chip">KPI Design</span>
+      </div>
+      <div class="card-metric">
+        <div class="metric-val">Drill-through</div>
+        <div class="metric-desc">interactive slicers · conditional formatting · trend analysis</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow reveal">Technical Proficiency</p>
+  <h2 class="section-title reveal">Skills &amp; Stack</h2>
+  <p class="section-desc reveal">Tools and technologies used across production projects.</p>
+
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-list">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">DAX</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">ML / AI</div>
+      <div class="skill-list">
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">scikit-learn</span>
+        <span class="skill-tag">EfficientNetB0</span>
+        <span class="skill-tag">Classification</span>
+        <span class="skill-tag">EDA</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Data Engineering</div>
+      <div class="skill-list">
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">ETL Pipelines</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Schema Design</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Visualisation</div>
+      <div class="skill-list">
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">Seaborn</span>
+        <span class="skill-tag">Excel</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Cloud &amp; Infra</div>
+      <div class="skill-list">
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Indexing</span>
+        <span class="skill-tag">Automated Reporting</span>
+      </div>
+    </div>
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Practices</div>
+      <div class="skill-list">
+        <span class="skill-tag">Feature Engineering</span>
+        <span class="skill-tag">Class Balancing</span>
+        <span class="skill-tag">Reproducibility</span>
+        <span class="skill-tag">Stakeholder Reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <p class="section-eyebrow" style="margin-bottom:0.6rem">About</p>
+      <h2>Building with data,<br>end to end.</h2>
+      <p>
+        I'm Lakshmipriya — a data analytics and AI/ML engineer who works across the full stack of data:
+        from schema design and SQL analytics to ML model training, evaluation, and automated reporting.
+      </p>
+      <p>
+        My work spans healthcare diagnostics, sales intelligence, sentiment analysis, and operational analytics —
+        with a focus on reproducibility, measurable impact, and delivering insights that non-technical stakeholders
+        can actually act on.
+      </p>
+      <div class="hero-cta" style="margin-top:1.5rem">
+        <a href="https://github.com/lakshmipriyanarayan" class="btn btn-primary" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="about-links reveal">
+      <a class="about-link-card" href="https://github.com/lakshmipriyanarayan" target="_blank">
+        <span class="link-icon">⌥</span>
+        <div>
+          <div class="link-label">GitHub</div>
+          <div class="link-val">github.com/lakshmipriyanarayan</div>
+        </div>
+      </a>
+      <div class="about-link-card" style="cursor:default">
+        <span class="link-icon">📍</span>
+        <div>
+          <div class="link-label">Location</div>
+          <div class="link-val">India</div>
+        </div>
+      </div>
+      <div class="about-link-card" style="cursor:default">
+        <span class="link-icon">🎯</span>
+        <div>
+          <div class="link-label">Focus</div>
+          <div class="link-val">Data Analytics · ML · BI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>// lakshmipriya narayan · data analytics &amp; ai/ml · </span>
+  <a href="https://github.com/lakshmipriyanarayan" style="color:var(--teal);text-decoration:none" target="_blank">github.com/lakshmipriyanarayan</a>
+</footer>
+
+<script>
+// ── Stat counter animation ──
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const decimals = parseInt(el.dataset.decimals) || 0;
+    const duration = 1800;
+    const start = performance.now();
+
+    function format(val) {
+      if (decimals > 0) return val.toFixed(decimals) + suffix;
+      if (val >= 1000) return Math.round(val).toLocaleString() + suffix;
+      return Math.round(val) + suffix;
+    }
+
+    function step(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = format(target * ease);
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+// Trigger counters when hero enters view (near-immediate)
+const heroObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounters(); heroObserver.disconnect(); } });
+}, { threshold: 0.3 });
+heroObserver.observe(document.querySelector('.stats-bar'));
+
+// ── Scroll reveal ──
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+</script>
+</body>
+</html>
